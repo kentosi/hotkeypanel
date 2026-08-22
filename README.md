@@ -1,0 +1,55 @@
+# HotkeyPanel
+
+A small native macOS panel that docks to the right edge of your screen and
+shows a reference sheet (Herdr hotkeys by default) rendered from a plain
+text file. Lives in the menu bar, no Dock icon.
+
+## Editing the content
+
+Edit `content.md` in this directory - the running app watches it and
+re-renders within about a second of saving, from any editor.
+
+Convention:
+
+```
+# Title              -> big section header
+## Section           -> section header
+`key combo` - text   -> a monospace key badge + description
+blank line           -> small spacer
+anything else        -> plain wrapped paragraph text
+```
+
+It's plain enough to also read fine with `glow` or on GitHub.
+
+## Running during development
+
+```sh
+swift run
+```
+
+## Menu bar controls
+
+Click the panel icon in the menu bar:
+
+- **Pin on Top** - toggles between floating above every other window/Space
+  and behaving like a normal window you park on one Space.
+- **Show Panel** - brings the panel back if you've lost track of it.
+- **Reload Content** - forces a re-read of `content.md` (normally automatic).
+- **Quit**
+
+## Installing as a real app
+
+```sh
+make app
+```
+
+This builds a release binary and wraps it into `HotkeyPanel.app`. Then:
+
+1. Drag `HotkeyPanel.app` to `/Applications`.
+2. System Settings -> General -> Login Items -> add it to "Open at Login"
+   if you want it to launch automatically.
+
+The installed app still reads `content.md` from this checkout
+(`~/code/hotkeypanel/content.md`) first, so editing it here keeps updating
+the panel even after installing. A copy is bundled into the app's Resources
+only as a fallback for machines without this repo checked out.
