@@ -10,6 +10,7 @@ enum Theme {
     static let accent = Color(NSColor.controlAccentColor)
     static let keyBackground = Color(NSColor.controlBackgroundColor)
     static let keyBorder = Color(NSColor.separatorColor)
+    static let cornerRadius: CGFloat = 14
 }
 
 /// Wraps NSVisualEffectView to give the panel a native translucent sidebar
@@ -27,6 +28,52 @@ struct VisualEffectBackground: NSViewRepresentable {
     func updateNSView(_ nsView: NSVisualEffectView, context: Context) {}
 }
 
+/// A plain NSScrollView with both scrollers turned off. SwiftUI's own
+/// `.scrollIndicators(.hidden)` doesn't reliably suppress the legacy
+/// always-visible NSScroller once the ScrollView is hosted inside a
+/// borderless NSPanel (notably when System Settings > Appearance >
+/// "Show scroll bars" is set to Always), so this drops down to AppKit
+/// directly. Mouse/trackpad scrolling is unaffected - only the visible
+/// scroller chrome is removed.
+struct NoScrollbarScrollView<Content: View>: NSViewRepresentable {
+    let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scrollView = NSScrollView()
+        scrollView.hasVerticalScroller = false
+        scrollView.hasHorizontalScroller = false
+        scrollView.drawsBackground = false
+
+        let hosting = NSHostingView(rootView: content)
+        hosting.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.documentView = hosting
+
+        NSLayoutConstraint.activate([
+            hosting.leadingAnchor.constraint(equalTo: scrollView.contentView.leadingAnchor),
+            hosting.trailingAnchor.constraint(equalTo: scrollView.contentView.trailingAnchor),
+            hosting.topAnchor.constraint(equalTo: scrollView.contentView.topAnchor),
+            hosting.widthAnchor.constraint(equalTo: scrollView.contentView.widthAnchor),
+        ])
+
+        context.coordinator.hostingView = hosting
+        return scrollView
+    }
+
+    func updateNSView(_ nsView: NSScrollView, context: Context) {
+        context.coordinator.hostingView?.rootView = content
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    final class Coordinator {
+        var hostingView: NSHostingView<Content>?
+    }
+}
+
 struct PanelView: View {
     @ObservedObject var store: ContentStore
     @ObservedObject var state: PanelState
@@ -35,7 +82,7 @@ struct PanelView: View {
         ZStack(alignment: .topTrailing) {
             VisualEffectBackground()
 
-            ScrollView {
+            NoScrollbarScrollView {
                 VStack(alignment: .leading, spacing: 6) {
                     if let error = store.lastError {
                         Text(error)
@@ -51,7 +98,6 @@ struct PanelView: View {
                 .padding(.bottom, 16)
                 .padding(.top, 30) // leaves room for the pin button overlay
             }
-            .scrollIndicators(.hidden)
 
             pinButton
                 .padding(10)
@@ -62,6 +108,7 @@ struct PanelView: View {
             Button("Quit HotkeyPanel") { NSApplication.shared.terminate(nil) }
         }
         .ignoresSafeArea()
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
     }
 
     private var pinButton: some View {
