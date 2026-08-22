@@ -107,6 +107,7 @@ final class ContentStore: ObservableObject {
     ///   "# Title"                    -> level-1 header
     ///   "## Section"                 -> level-2 header
     ///   "`key combo` - description"  -> a key badge + description line
+    ///   "-- anything"                -> comment; skipped entirely
     ///   blank line                   -> small vertical spacer
     ///   anything else                -> wrapped paragraph text
     static func parse(_ raw: String) -> [ContentBlock] {
@@ -116,6 +117,12 @@ final class ContentStore: ObservableObject {
         for rawLine in raw.split(separator: "\n", omittingEmptySubsequences: false) {
             let line = String(rawLine)
             let trimmed = line.trimmingCharacters(in: .whitespaces)
+
+            if trimmed.hasPrefix("--") {
+                // Comment line - drop it entirely, and don't let it affect
+                // blank-line collapsing around it.
+                continue
+            }
 
             if trimmed.isEmpty {
                 if !previousWasBlank {

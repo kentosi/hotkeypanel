@@ -15,6 +15,7 @@ Convention:
 # Title              -> big section header
 ## Section           -> section header
 `key combo` - text   -> a monospace key badge + description
+-- anything           -> comment, skipped entirely (not rendered)
 blank line           -> small spacer
 anything else        -> plain wrapped paragraph text
 ```
