@@ -2,7 +2,7 @@
 
 A small native macOS panel that docks to the right edge of your screen and
 shows a reference sheet (Herdr hotkeys by default) rendered from a plain
-text file. Lives in the menu bar, no Dock icon.
+text file. No Dock icon, no menu bar icon - it's just the panel.
 
 ## Editing the content
 
@@ -27,15 +27,17 @@ It's plain enough to also read fine with `glow` or on GitHub.
 swift run
 ```
 
-## Menu bar controls
+## Panel controls
 
-Click the panel icon in the menu bar:
+All controls live on the panel itself - there's no menu bar icon:
 
-- **Pin on Top** - toggles between floating above every other window/Space
-  and behaving like a normal window you park on one Space.
-- **Show Panel** - brings the panel back if you've lost track of it.
-- **Reload Content** - forces a re-read of `content.md` (normally automatic).
-- **Quit**
+- **Pin button** (top-right corner) - toggles between floating above every
+  other window/Space and behaving like a normal window you park on one
+  Space.
+- **Right-click** anywhere on the panel for a context menu:
+  - **Reload Content** - forces a re-read of `content.md` (normally
+    automatic).
+  - **Quit HotkeyPanel**
 
 ## Installing as a real app
 
