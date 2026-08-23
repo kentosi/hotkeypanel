@@ -5,6 +5,8 @@ shows a reference sheet (Herdr hotkeys by default) rendered from a plain
 text file. Rounded corners, translucent sidebar background, no scrollbar
 chrome. No Dock icon, no menu bar icon - it's just the panel.
 
+![HotkeyPanel docked to the right edge of the screen](docs/screenshot.png)
+
 ## Editing the content
 
 Edit `content.md` in this directory - the running app watches it and
