@@ -6,8 +6,8 @@ Prefix key: `ctrl+b`. Everything below is pressed after the prefix unless noted 
 `ctrl+b s` - settings
 `ctrl+b q` - detach
 `ctrl+b shift+r` - reload config
-`ctrl+b o` - open notification target
-`ctrl+b b` - toggle sidebar
+-- `ctrl+b o` - open notification target
+-- `ctrl+b b` - toggle sidebar
 
 ## Workspaces
 `ctrl+b w` - workspace picker

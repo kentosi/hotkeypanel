@@ -47,8 +47,13 @@ Five files under `Sources/HotkeyPanel/`, each with a single responsibility:
   `.aqua` (always light), independent of system dark mode.
 - `PanelView.swift` - the SwiftUI content: a `NSVisualEffectView` sidebar
   background, a scrollable list of blocks, a pin toggle button, and a
-  right-click context menu (Reload Content / Quit). `Theme` centralizes the
-  system colors used throughout.
+  right-click context menu (Reload Content / Quit). Scrolling goes through
+  `NoScrollbarScrollView`, a small `NSViewRepresentable` wrapping a plain
+  `NSScrollView` with both scrollers off - SwiftUI's own
+  `.scrollIndicators(.hidden)` doesn't reliably suppress the legacy
+  always-visible `NSScroller` inside a borderless `NSPanel`. The whole view
+  is clipped to a rounded rect (`Theme.cornerRadius`). `Theme` centralizes
+  the system colors and corner radius used throughout.
 
 Data flow: `main.swift` builds one `ContentStore` and one `PanelState` and
 hands both into `PanelWindow` -> `PanelView`. `ContentStore` is the only

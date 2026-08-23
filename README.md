@@ -2,7 +2,8 @@
 
 A small native macOS panel that docks to the right edge of your screen and
 shows a reference sheet (Herdr hotkeys by default) rendered from a plain
-text file. No Dock icon, no menu bar icon - it's just the panel.
+text file. Rounded corners, translucent sidebar background, no scrollbar
+chrome. No Dock icon, no menu bar icon - it's just the panel.
 
 ## Editing the content
 
